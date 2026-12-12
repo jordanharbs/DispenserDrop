@@ -1,4 +1,5 @@
 {
   "key.category.dispenserdrop.controls": "DispenserDrop",
-  "key.dispenserdrop.toggle_rig": "Toggle Rig Mode"
+  "key.dispenserdrop.toggle_rig": "Cycle Rig Chance",
+  "key.dispenserdrop.open_logs": "Open Rig Logs"
 }
