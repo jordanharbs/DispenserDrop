@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "dispenserdrop",
+  "version": "${version}",
+  "name": "DispenserDrop",
+  "description": "A configurable dispenser rigging mod for Minecraft 26.3.",
+  "authors": ["jordanharbs"],
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "dev.jordanharbs.dispenserdrop.DispenserDrop"
+    ]
+  },
+  "mixins": [
+    "dispenserdrop.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "26.3",
+    "java": ">=25",
+    "fabric-api": ">=0.166.0+26.3"
+  }
+}
