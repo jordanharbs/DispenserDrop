@@ -9,6 +9,9 @@
   "entrypoints": {
     "main": [
       "dev.jordanharbs.dispenserdrop.DispenserDrop"
+    ],
+    "client": [
+      "dev.jordanharbs.dispenserdrop.DispenserDropClient"
     ]
   },
   "mixins": [
