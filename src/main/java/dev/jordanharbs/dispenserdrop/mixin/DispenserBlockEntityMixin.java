@@ -3,7 +3,6 @@ package dev.jordanharbs.dispenserdrop.mixin;
 import dev.jordanharbs.dispenserdrop.DispenserDrop;
 import dev.jordanharbs.dispenserdrop.DispenserDropLogic;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.DispenserBlockEntity;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -12,7 +11,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(DispenserBlockEntity.class)
 public abstract class DispenserBlockEntityMixin {
-    @Inject(method = "getRandomSlot", at = @At("HEAD"), cancellable = true)
+    @Inject(method = "getRandomSlot", at = @At("RETURN"), cancellable = true)
     private void dispenserdrop$weightPreferredSlots(
             RandomSource random,
             CallbackInfoReturnable<Integer> cir) {
@@ -25,8 +24,8 @@ public abstract class DispenserBlockEntityMixin {
             return;
         }
 
+        // The vanilla method has already unpacked any loot table.
         // Inventory slots 7, 8 and 9 are indexes 6, 7 and 8.
-        // Each preferred slot receives five times the weight of a normal slot.
         int totalWeight = 0;
         for (int slot = 0; slot < dispenser.getContainerSize(); slot++) {
             if (!dispenser.getItem(slot).isEmpty()) {
@@ -35,7 +34,6 @@ public abstract class DispenserBlockEntityMixin {
         }
 
         if (totalWeight == 0) {
-            cir.setReturnValue(-1);
             return;
         }
 
@@ -51,7 +49,5 @@ public abstract class DispenserBlockEntityMixin {
                 return;
             }
         }
-
-        cir.setReturnValue(-1);
     }
 }
