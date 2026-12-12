@@ -1,0 +1,11 @@
+{
+  "required": true,
+  "package": "dev.jordanharbs.dispenserdrop.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "mixins": [
+    "DispenserBlockEntityMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
