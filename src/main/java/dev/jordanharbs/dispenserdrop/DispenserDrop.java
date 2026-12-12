@@ -1,42 +1,37 @@
 package dev.jordanharbs.dispenserdrop;
 
-import com.mojang.brigadier.Command;
+import com.mojang.brigadier.arguments.IntegerArgumentType;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.minecraft.commands.Commands;
-import net.minecraft.network.chat.Component;
 
 public final class DispenserDrop implements ModInitializer {
     public static final String MOD_ID = "dispenserdrop";
-    private static volatile boolean rigModeEnabled = false;
+    private static volatile int rigChance = 0;
 
     @Override
     public void onInitialize() {
         CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) ->
-            dispatcher.register(
-                Commands.literal("dispenserdrop")
-                    .then(Commands.literal("rig").executes(context -> {
-                        rigModeEnabled = !rigModeEnabled;
-                        boolean enabled = rigModeEnabled;
-                        context.getSource().sendSuccess(
-                            () -> Component.literal("DispenserDrop Rig Mode: " + (enabled ? "ON" : "OFF")),
-                            true
-                        );
-                        return Command.SINGLE_SUCCESS;
-                    }))
-                    .then(Commands.literal("status").executes(context -> {
-                        boolean enabled = rigModeEnabled;
-                        context.getSource().sendSuccess(
-                            () -> Component.literal("DispenserDrop Rig Mode is " + (enabled ? "ON" : "OFF")),
-                            false
-                        );
-                        return Command.SINGLE_SUCCESS;
-                    }))
+            dispatcher.register(Commands.literal("dispenserdrop")
+                .then(Commands.literal("chance")
+                    .then(Commands.argument("percent", IntegerArgumentType.integer(0, 100))
+                        .executes(context -> {
+                            rigChance = IntegerArgumentType.getInteger(context, "percent");
+                            return 1;
+                        })))
+                .then(Commands.literal("rig").executes(context -> {
+                    rigChance = rigChance == 0 ? 50 : 0;
+                    return 1;
+                }))
             )
         );
     }
 
+    public static int getRigChance() {
+        return rigChance;
+    }
+
     public static boolean isRigModeEnabled() {
-        return rigModeEnabled;
+        return rigChance > 0;
     }
 }
